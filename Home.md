@@ -3,7 +3,11 @@
 ## Basics
 
 Manticore is written in a possibly slightly surprising fashion for a Javascript/Typescript project. There are few external dependancies at runtime (notably [React](https://facebook.github.io/react/)), and the code itself is in a 
-somewhat /functional/ style. To avoid some of the ambiguity about what that means here, all the core code operates on immutable record objects with support from the type system, and are created and processed with simple functions: pure functions minimising side effects. Theres no usage of higher kinded types, or a large library of list processing functions.  There are two reasons for this functional style:
+somewhat /functional/ style. 
+
+I do not intend to add any additional third party dependancies to the runtime codebase of the project. Any pull requests that depend on new dependancies will be viewed with skepticism. The application is already heavy weight enough as it is (largely the result of the bundled web fonts), and I don't want to add needless bloat. 
+
+To avoid some of the ambiguity about what functional style means here, all the core code operates on immutable record objects with support from the type system, and are created and processed with simple functions: pure functions minimising side effects. Theres no usage of higher kinded types, or a large library of list processing functions.  There are two reasons for this functional style:
 
 1. I like it, and find it makes complex algorithmic code easier to reason about. 
 2. The application makes use of [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) to do processing and manage access to the data sources. While you can `postMessage` an object that is an instance a custom class through to a worker, the [structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) will strip off any reference to the prototype/class used in its creation. 
@@ -11,6 +15,7 @@ somewhat /functional/ style. To avoid some of the ambiguity about what that mean
 The code base is split over a number of workers, and as a result theres a shared library of code that is used for working with data that occurs on the various sides. This resides in the `common` codebase. See the workers section of the wiki for more information.
 
 The project has seen a lot of change over the course of development. It started out as a logic program written in Clojure using `core.logic`, migrated to ClojureScript (when I realised how computationally intensive it would be), and then into TypeScript. It has also had the UI rewritten once (the initial TypeScript version was just plain objects and DOM manipulation). You'll still see some vestiges of this in the code.
+
 
 
 # Building and developing
