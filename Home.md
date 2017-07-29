@@ -51,6 +51,6 @@ In the longer term this will need to be superseded by a [service worker](https:/
 
 the following sections needs more information 
 
-* allocation algorithm
+* [[Allocation algorithm|Allocation-algorithm]]
 * workers
 * data and datastructures
