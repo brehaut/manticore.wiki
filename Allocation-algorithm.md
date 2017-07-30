@@ -17,3 +17,19 @@ This algorithm is potentially very expensive. Without thinking about it too much
 * `allocateMonsters` caps the total encounters generated at 10000, which is probably absurdly high anyway.
 
 Originally the allocation code didn't run on a worker, and as a result was written and rewritten to be about as performant as was reasonable. While I've been migrating away from this to a more maintainable if slower implementation now that it runs in a worker, some vestigial pieces of code still reflect this origin.
+
+`allocate` should only ever receive immutable (readonly) values as parameters. Note that the allocation function is that partial allocations are threaded in, and then yielded out outward when the budget is expended. This can be seen on the `acc` parameter of `allocate`. While the `acc` (the accumulator) is technically mutable, it is copied (using zero argument Array `slice`) each time is modified prior to passing to into a recursive call to `allocate`.
+
+The `ForkingBufferCursor<T>` class wraps up access to the underlying set of monsters and manage forking it when the algorithm descends into a recursive call.
+
+## Territorial monsters
+
+The notion of territorial monsters comes from 5e Dungeons & Dragons. It was adopted in a very ad hoc fashion into the allocator as a step towards having the allocator produce /interesting/ encounters. The concept is simple: some monsters are territorial and won't appear in an encounter with another territorial monster. Currently this is hardcoded to master vampires ("Vampire" in the _13th Age_ book) or any dragon (regardless of size or colour). 
+
+The territorial code simply skips territorial monsters in the input sequence if `allocate` is told it has already seen a territorial monster. This is part of the loop around line 113. 
+
+[Issue #30](https://github.com/brehaut/manticore/issues/30) is intended to generalise this part of the algorithm. 
+
+## Repeating monsters
+
+Currently the algorithm explicitly has a skip step for all monsters, with `repeatMonsters` returning nothing, or allocations of 1 or more of a given monster. This implementation reduces the additional conditionals within the consumption of the repeats. Generalising the territorial and maximum types logic may require these to be unified. 
