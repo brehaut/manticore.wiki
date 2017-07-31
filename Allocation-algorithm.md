@@ -7,6 +7,10 @@ calls itself recursively to yield encounters.
 
 `allocate` depends on the generator `repeatMonster` for producing one or more monsters for a given allocation based on cost and available points. 
 
+`allocate` should only ever receive immutable (readonly) values as parameters. Note that the allocation function is that partial allocations are threaded in, and then yielded out outward when the budget is expended. This can be seen on the `acc` parameter of `allocate`. While the `acc` (the accumulator) is technically mutable, it is copied (using zero argument Array `slice`) each time is modified prior to passing to into a recursive call to `allocate`.
+
+The `ForkingBufferCursor<T>` class wraps up access to the underlying set of monsters and manage forking it when the algorithm descends into a recursive call.
+
 Finally the stream of generated encounters is run through `groupMonsters` to collect encounters with the same monsters in different proportions. 
 
 ### Complexity
@@ -17,10 +21,6 @@ This algorithm is potentially very expensive. Without thinking about it too much
 * `allocateMonsters` caps the total encounters generated at 10000, which is probably absurdly high anyway.
 
 Originally the allocation code didn't run on a worker, and as a result was written and rewritten to be about as performant as was reasonable. While I've been migrating away from this to a more maintainable if slower implementation now that it runs in a worker, some vestigial pieces of code still reflect this origin.
-
-`allocate` should only ever receive immutable (readonly) values as parameters. Note that the allocation function is that partial allocations are threaded in, and then yielded out outward when the budget is expended. This can be seen on the `acc` parameter of `allocate`. While the `acc` (the accumulator) is technically mutable, it is copied (using zero argument Array `slice`) each time is modified prior to passing to into a recursive call to `allocate`.
-
-The `ForkingBufferCursor<T>` class wraps up access to the underlying set of monsters and manage forking it when the algorithm descends into a recursive call.
 
 ## Territorial monsters
 
