@@ -1,0 +1,3 @@
+Manticore is meaningless without the data from the various 13th Age monster lists. This data is entered into the application via JSON files. The system requires at least one file, `data.json` that is found in the repository in the `static\data\` folder. For users who wish to host their own version of Manticore with monster lists not found in the core 13th Age books, additional data can be added to `custom.json` in the same folder, and it will be used if found. 
+
+The data format trades off redundancy with clarity with the intent of making it as easy as reasonable to maintain the lists by hand as a lot of data entry happens manually.
