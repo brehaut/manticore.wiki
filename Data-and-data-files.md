@@ -10,11 +10,12 @@ The individual monster records are [tuple arrays](http://www.typescriptlang.org/
 As a Typescript type definition this is (taken from `data.ts`):
 
 ```typescript
-//                    name,   level,  size,      , type,   tags,     pagenumber
+//                    name,   level,  size,        type,   tags,     pagenumber
 type MonsterRecord = [string, number, MonsterSize, string, string[], number];
 
 type DataSet = {[index:string]: MonsterRecord[]};
 ```
 
+There is a small test suite (`tests/data.js`) that exhaustively tests the data to ensure it matches the schema. 
 
 ## Datastructures
