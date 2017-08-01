@@ -7,7 +7,7 @@ The top level object is a mapping of book names to lists of monsters. The lists 
 
 The individual monster records are [tuple arrays](http://www.typescriptlang.org/docs/handbook/basic-types.html#tuple) rather than objects with named fields. This is a concession to brevity for entering the data by hand.
 
-As a Typescript type definition this is:
+As a Typescript type definition this is (taken from `data.ts`):
 
 ```typescript
 //                    name,   level,  size,      , type,   tags,     pagenumber
